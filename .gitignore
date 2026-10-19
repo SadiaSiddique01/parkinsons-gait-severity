@@ -1,0 +1,14 @@
+# Downloaded by the notebooks on the first run (CARE-PD data and the SMPL body model)
+data/
+assets/
+
+# Python and Jupyter
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# OS files
+.DS_Store
+Thumbs.db
