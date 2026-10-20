@@ -12,10 +12,10 @@ with CARE-PD.
 | Path | What it is |
 |---|---|
 | `notebooks/01_exploration.ipynb` | Loads the data, computes joint positions and the 14 gait features, and runs the data checks (Milestone 2 report, Sections 3 and 4) |
-| `notebooks/02_models.ipynb` | Baselines, logistic regression, ordinal logistic regression and SVM, with nested cross-validation and bootstrap confidence intervals (experiment E1) |
+| `notebooks/02_models.ipynb` | Baselines, logistic regression, ordinal logistic regression, SVM, random forest and gradient boosting, with nested cross-validation and bootstrap confidence intervals (experiment E1) |
 | `outputs/features/` | `pdgam_walks.csv` (one row per walk) and `pdgam_features.csv` (the 14 features of every walk), written by notebook 1 |
-| `outputs/figures/` | Figures 1 to 5, written by notebook 1 |
-| `outputs/predictions/` | The test prediction of every walk for each model (`pred_b1.csv`, `pred_lr.csv`, `pred_olr.csv`, `pred_svm.csv`), written by notebook 2 |
+| `outputs/figures/` | Figures 1 to 5, written by notebook 1, and Figure 6 (all models compared), written by notebook 2 |
+| `outputs/predictions/` | The test prediction of every walk for each model (`pred_b1.csv`, `pred_lr.csv`, `pred_olr.csv`, `pred_svm.csv`, `pred_rf_seed42.csv` to `pred_rf_seed46.csv`, `pred_gb.csv`) and the summary table `e1_summary.csv`, written by notebook 2 |
 | `requirements.txt` | Python packages, with the versions used |
 
 Both notebooks are saved with their outputs, so the results can be read without running anything.
@@ -37,8 +37,9 @@ Then open the notebooks in order and run all cells (Run > Run All Cells):
 
 1. `notebooks/01_exploration.ipynb` first downloads the data (about 250 MB, see below; only on the first run) and then
    takes about one minute. It rewrites the files in `outputs/features/` and `outputs/figures/`.
-2. `notebooks/02_models.ipynb` takes about 3 to 4 minutes; the SVM is the slowest part. It rewrites the files in
-   `outputs/predictions/`.
+2. `notebooks/02_models.ipynb` takes about 40 minutes on a 12-core laptop (longer on fewer cores). Most of it is the
+   random forest, which is run with five seeds. For a quick check, set `RF_SEEDS = [42]` in section 19; the notebook
+   then takes about 15 minutes. It rewrites the files in `outputs/predictions/` and Figure 6.
 
 Notebook 2 can also be run on its own, because `outputs/features/pdgam_features.csv` is already in the repository. In
 that case it downloads only the small fold file.
@@ -77,9 +78,12 @@ Macro-F1 over scores 0 to 3, pooled over the 1,701 test predictions, with 95% pa
 | Logistic regression, 15 inputs | 0.675 | 0.613 to 0.738 |
 | Ordinal logistic regression (Frank and Hall) | 0.666 | 0.606 to 0.724 |
 | SVM, RBF kernel | 0.656 | 0.582 to 0.737 |
+| Random forest, 300 trees (seed 42; five seeds: 0.651 to 0.669) | 0.660 | 0.591 to 0.740 |
+| Gradient boosting (`HistGradientBoostingClassifier`) | 0.647 | 0.577 to 0.734 |
 
-None of the three models is clearly better than speed alone: the 95% intervals of their differences from B1 all
-include zero.
+None of the five models is clearly better than speed alone: the 95% intervals of their differences from B1 all
+include zero. The full table with all metrics is in `outputs/predictions/e1_summary.csv`, and Figure 6 shows the same
+results as a chart.
 
 ## Reference
 
