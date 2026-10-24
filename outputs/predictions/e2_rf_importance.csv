@@ -1,0 +1,16 @@
+,mean,lowest,highest
+foot_lift,0.197,0.139,0.284
+speed,0.194,0.152,0.215
+step_length,0.136,0.115,0.18
+knee_rom,0.117,0.097,0.131
+arm_swing,0.096,0.085,0.112
+hip_rom,0.072,0.03,0.107
+step_time_sd,0.03,0.016,0.044
+no_steps,0.029,0.006,0.052
+step_width,0.022,0.006,0.041
+trunk_inclination,0.02,0.01,0.04
+step_time,0.02,0.014,0.034
+cadence,0.019,0.013,0.037
+step_width_sd,0.018,0.011,0.04
+arm_asymmetry,0.017,0.008,0.039
+step_length_sd,0.012,0.005,0.032

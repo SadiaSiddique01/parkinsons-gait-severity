@@ -1,0 +1,11 @@
+model,LR,LR,LR,Random forest,Random forest,Random forest
+subset,all walks (0-3),scores 0 vs 1,scores 1 vs 2,all walks (0-3),scores 0 vs 1,scores 1 vs 2
+group,,,,,,
+Pace,0.18,0.149,0.14,0.16,0.163,0.077
+Clearance,0.073,-0.002,-0.012,-0.001,-0.002,-0.006
+Arm swing,0.048,0.077,-0.032,0.027,0.037,-0.005
+No-steps flag,0.041,-0.0,0.001,-0.0,0.0,-0.0
+Variability,0.025,0.002,0.028,0.003,-0.005,0.003
+Posture,0.005,0.005,-0.007,0.0,0.002,-0.001
+Base of support,-0.008,0.003,-0.004,-0.006,-0.001,-0.009
+Joint motion,-0.017,-0.002,-0.019,-0.004,-0.002,-0.013

@@ -1,0 +1,7 @@
+,person-wise (E1),walk-wise (E3),inflation,95% CI,clearly inflated?
+B1 speed + flag,0.641,0.696,+0.055,+0.034 to +0.079,yes
+LR all 15 inputs,0.652,0.727,+0.075,+0.037 to +0.111,yes
+Ordinal LR,0.659,0.724,+0.064,+0.023 to +0.099,yes
+SVM (RBF),0.652,0.755,+0.104,+0.060 to +0.153,yes
+Random forest,0.666,0.753,+0.087,+0.060 to +0.117,yes
+Gradient boosting,0.66,0.766,+0.106,+0.067 to +0.154,yes
