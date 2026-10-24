@@ -1,0 +1,9 @@
+,,inputs,macro-F1 (0-3),95% CI,minus all 15 inputs,minus B1 speed + flag
+LR,all 15 inputs,15,0.652,0.587 to 0.718,,+0.011 (-0.034 to +0.055)
+LR,without speed,14,0.661,0.597 to 0.725,+0.009 (+0.002 to +0.016),+0.021 (-0.025 to +0.067)
+LR,without the pace group,11,0.636,0.571 to 0.698,-0.016 (-0.037 to +0.004),-0.005 (-0.052 to +0.042)
+LR,9 consistent features + flag,10,0.655,0.588 to 0.726,+0.003 (-0.011 to +0.019),+0.015 (-0.029 to +0.059)
+Random forest,all 15 inputs,15,0.666,0.597 to 0.738,,+0.025 (-0.014 to +0.063)
+Random forest,without speed,14,0.667,0.600 to 0.742,+0.001 (-0.027 to +0.031),+0.026 (-0.021 to +0.072)
+Random forest,without the pace group,11,0.628,0.563 to 0.705,-0.038 (-0.068 to -0.004),-0.012 (-0.052 to +0.032)
+Random forest,9 consistent features + flag,10,0.672,0.599 to 0.753,+0.006 (-0.011 to +0.029),+0.032 (-0.013 to +0.079)

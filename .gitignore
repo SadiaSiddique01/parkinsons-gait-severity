@@ -12,3 +12,6 @@ __pycache__/
 # OS files
 .DS_Store
 Thumbs.db
+
+# Trained models saved by notebook 3 (trained on CARE-PD data, so they stay local)
+outputs/models/
