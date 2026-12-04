@@ -1,0 +1,15 @@
+direction,model,chosen setting
+PD-GaM -> BMCLab,Speed only (speed + flag),0.01
+PD-GaM -> BMCLab,Logistic regression,0.01
+PD-GaM -> BMCLab,Ordinal LR,0.01
+PD-GaM -> BMCLab,SVM (RBF),"(1, 0.01)"
+PD-GaM -> BMCLab,SVM (linear),0.3
+PD-GaM -> BMCLab,Random forest,"(5, 1, 'sqrt')"
+PD-GaM -> BMCLab,Gradient boosting,"(0.03, 6, 100)"
+BMCLab -> PD-GaM,Speed only (speed + flag),10
+BMCLab -> PD-GaM,Logistic regression,0.01
+BMCLab -> PD-GaM,Ordinal LR,0.01
+BMCLab -> PD-GaM,SVM (RBF),"(0.1, 0.01)"
+BMCLab -> PD-GaM,SVM (linear),0.01
+BMCLab -> PD-GaM,Random forest,"(None, 1, 'sqrt')"
+BMCLab -> PD-GaM,Gradient boosting,"(0.03, 6, 100)"
