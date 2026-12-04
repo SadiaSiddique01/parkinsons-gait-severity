@@ -1,0 +1,7 @@
+,Macro-F1 (0-2),Macro-F1 (0-3),QWK
+"MixSTE minus Speed only, Vote, ties lower","+0.033 [-0.018, +0.080]","+0.093 [+0.013, +0.148]","+0.020 [-0.017, +0.066]"
+"MixSTE minus Speed only, Probability averaging","+0.057 [+0.007, +0.105]","+0.099 [+0.016, +0.164]","+0.034 [-0.006, +0.071]"
+"MixSTE minus SVM (linear), Vote, ties lower","+0.015 [-0.047, +0.071]","+0.052 [-0.020, +0.111]","+0.001 [-0.041, +0.039]"
+"MixSTE minus SVM (linear), Probability averaging","+0.027 [-0.061, +0.099]","+0.242 [+0.142, +0.314]","+0.081 [-0.020, +0.172]"
+"MixSTE minus Ordinal LR, Vote, ties lower","+0.038 [-0.021, +0.089]","+0.084 [+0.007, +0.144]","+0.027 [-0.013, +0.069]"
+"MixSTE minus Ordinal LR, Probability averaging","+0.027 [-0.041, +0.081]","+0.076 [-0.005, +0.137]","+0.029 [-0.021, +0.074]"

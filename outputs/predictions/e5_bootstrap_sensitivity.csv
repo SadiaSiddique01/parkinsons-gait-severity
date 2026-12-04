@@ -1,0 +1,131 @@
+group,comparison,metric,difference,"paper interval (1,000)",call,"10,000 resamples","call 10,000","10,000 plain",call plain,narrow
+within PD-GaM,Logistic regression minus speed only,macro-F1 (0-2),0.012,"[-0.045, +0.066]",not clear,"[-0.043, +0.070]",not clear,"[-0.043, +0.069]",not clear,False
+within PD-GaM,Logistic regression minus speed only,QWK,0.014,"[-0.037, +0.070]",not clear,"[-0.036, +0.068]",not clear,"[-0.038, +0.070]",not clear,False
+within PD-GaM,Ordinal LR minus speed only,macro-F1 (0-2),0.022,"[-0.031, +0.075]",not clear,"[-0.030, +0.077]",not clear,"[-0.031, +0.076]",not clear,False
+within PD-GaM,Ordinal LR minus speed only,QWK,0.012,"[-0.035, +0.064]",not clear,"[-0.035, +0.064]",not clear,"[-0.036, +0.065]",not clear,False
+within PD-GaM,SVM (RBF) minus speed only,macro-F1 (0-2),0.012,"[-0.037, +0.060]",not clear,"[-0.036, +0.060]",not clear,"[-0.035, +0.060]",not clear,False
+within PD-GaM,SVM (RBF) minus speed only,QWK,0.017,"[-0.026, +0.066]",not clear,"[-0.026, +0.064]",not clear,"[-0.027, +0.065]",not clear,False
+within PD-GaM,SVM (linear) minus speed only,macro-F1 (0-2),0.029,"[-0.024, +0.080]",not clear,"[-0.024, +0.084]",not clear,"[-0.023, +0.083]",not clear,False
+within PD-GaM,SVM (linear) minus speed only,QWK,0.025,"[-0.022, +0.080]",not clear,"[-0.021, +0.079]",not clear,"[-0.022, +0.081]",not clear,False
+within PD-GaM,Random forest minus speed only,macro-F1 (0-2),0.008,"[-0.032, +0.046]",not clear,"[-0.031, +0.047]",not clear,"[-0.032, +0.047]",not clear,False
+within PD-GaM,Random forest minus speed only,QWK,0.008,"[-0.024, +0.044]",not clear,"[-0.024, +0.044]",not clear,"[-0.026, +0.044]",not clear,False
+within PD-GaM,Gradient boosting minus speed only,macro-F1 (0-2),-0.008,"[-0.060, +0.045]",not clear,"[-0.058, +0.047]",not clear,"[-0.060, +0.046]",not clear,False
+within PD-GaM,Gradient boosting minus speed only,QWK,-0.001,"[-0.045, +0.051]",not clear,"[-0.043, +0.049]",not clear,"[-0.047, +0.047]",not clear,False
+within PD-GaM,MixSTE minus speed only,macro-F1 (0-2),0.041,"[-0.010, +0.083]",not clear,"[-0.006, +0.085]",not clear,"[-0.008, +0.084]",not clear,False
+within PD-GaM,MixSTE minus speed only,QWK,0.016,"[-0.020, +0.049]",not clear,"[-0.017, +0.051]",not clear,"[-0.024, +0.050]",not clear,False
+within PD-GaM,Linear SVM minus MixSTE,macro-F1 (0-2),-0.012,"[-0.070, +0.053]",not clear,"[-0.070, +0.053]",not clear,"[-0.068, +0.055]",not clear,False
+within PD-GaM,Linear SVM minus MixSTE,QWK,0.009,"[-0.030, +0.054]",not clear,"[-0.030, +0.052]",not clear,"[-0.029, +0.060]",not clear,False
+ablation,LR without pace minus speed only,macro-F1 (0-2),-0.012,"[-0.069, +0.045]",not clear,"[-0.069, +0.045]",not clear,"[-0.069, +0.047]",not clear,False
+ablation,LR without pace minus speed only,QWK,-0.027,"[-0.091, +0.039]",not clear,"[-0.090, +0.037]",not clear,"[-0.094, +0.037]",not clear,False
+ablation,RF without pace minus speed only,macro-F1 (0-2),-0.029,"[-0.076, +0.019]",not clear,"[-0.078, +0.020]",not clear,"[-0.079, +0.021]",not clear,False
+ablation,RF without pace minus speed only,QWK,-0.023,"[-0.076, +0.035]",not clear,"[-0.079, +0.032]",not clear,"[-0.085, +0.032]",not clear,False
+ablation,RF without pace minus RF,macro-F1 (0-2),-0.037,"[-0.070, -0.002]",clear,"[-0.072, -0.003]",clear,"[-0.073, -0.003]",clear,True
+ablation,RF without pace minus RF,QWK,-0.031,"[-0.061, -0.004]",clear,"[-0.062, -0.003]",clear,"[-0.067, -0.002]",clear,True
+residualization,Logistic regression: residualized minus original,macro-F1 (0-2),-0.03,"[-0.068, +0.013]",not clear,"[-0.066, +0.010]",not clear,"[-0.066, +0.009]",not clear,False
+residualization,Logistic regression: residualized minus original,QWK,-0.095,"[-0.146, -0.044]",clear,"[-0.145, -0.043]",clear,"[-0.145, -0.044]",clear,False
+residualization,Logistic regression: residualized minus speed only,macro-F1 (0-2),-0.018,"[-0.080, +0.053]",not clear,"[-0.079, +0.053]",not clear,"[-0.079, +0.051]",not clear,False
+residualization,Logistic regression: residualized minus speed only,QWK,-0.081,"[-0.155, +0.012]",not clear,"[-0.154, +0.003]",not clear,"[-0.154, +0.004]",not clear,False
+residualization,Ordinal LR: residualized minus original,macro-F1 (0-2),-0.061,"[-0.117, -0.002]",clear,"[-0.113, -0.009]",clear,"[-0.113, -0.011]",clear,True
+residualization,Ordinal LR: residualized minus original,QWK,-0.135,"[-0.221, -0.053]",clear,"[-0.217, -0.057]",clear,"[-0.216, -0.057]",clear,False
+residualization,Ordinal LR: residualized minus speed only,macro-F1 (0-2),-0.039,"[-0.108, +0.036]",not clear,"[-0.103, +0.034]",not clear,"[-0.102, +0.031]",not clear,False
+residualization,Ordinal LR: residualized minus speed only,QWK,-0.123,"[-0.220, -0.009]",clear,"[-0.219, -0.020]",clear,"[-0.217, -0.020]",clear,True
+residualization,SVM (RBF): residualized minus original,macro-F1 (0-2),-0.026,"[-0.063, +0.015]",not clear,"[-0.062, +0.014]",not clear,"[-0.061, +0.012]",not clear,False
+residualization,SVM (RBF): residualized minus original,QWK,-0.053,"[-0.093, -0.014]",clear,"[-0.090, -0.012]",clear,"[-0.092, -0.013]",clear,False
+residualization,SVM (RBF): residualized minus speed only,macro-F1 (0-2),-0.015,"[-0.075, +0.056]",not clear,"[-0.073, +0.053]",not clear,"[-0.074, +0.052]",not clear,False
+residualization,SVM (RBF): residualized minus speed only,QWK,-0.036,"[-0.095, +0.038]",not clear,"[-0.093, +0.035]",not clear,"[-0.097, +0.034]",not clear,False
+residualization,SVM (linear): residualized minus original,macro-F1 (0-2),-0.042,"[-0.075, -0.005]",clear,"[-0.073, -0.008]",clear,"[-0.073, -0.009]",clear,True
+residualization,SVM (linear): residualized minus original,QWK,-0.098,"[-0.145, -0.055]",clear,"[-0.144, -0.054]",clear,"[-0.143, -0.054]",clear,False
+residualization,SVM (linear): residualized minus speed only,macro-F1 (0-2),-0.014,"[-0.071, +0.055]",not clear,"[-0.073, +0.054]",not clear,"[-0.073, +0.052]",not clear,False
+residualization,SVM (linear): residualized minus speed only,QWK,-0.073,"[-0.138, +0.005]",not clear,"[-0.136, +0.001]",not clear,"[-0.136, +0.003]",not clear,False
+residualization,Random forest: residualized minus original,macro-F1 (0-2),-0.043,"[-0.077, -0.005]",clear,"[-0.077, -0.006]",clear,"[-0.078, -0.006]",clear,True
+residualization,Random forest: residualized minus original,QWK,-0.079,"[-0.119, -0.039]",clear,"[-0.120, -0.040]",clear,"[-0.132, -0.036]",clear,False
+residualization,Random forest: residualized minus speed only,macro-F1 (0-2),-0.035,"[-0.087, +0.022]",not clear,"[-0.087, +0.020]",not clear,"[-0.087, +0.019]",not clear,False
+residualization,Random forest: residualized minus speed only,QWK,-0.071,"[-0.128, -0.009]",clear,"[-0.128, -0.009]",clear,"[-0.143, -0.009]",clear,True
+residualization,Gradient boosting: residualized minus original,macro-F1 (0-2),-0.038,"[-0.075, -0.008]",clear,"[-0.073, -0.004]",clear,"[-0.074, -0.004]",clear,True
+residualization,Gradient boosting: residualized minus original,QWK,-0.066,"[-0.101, -0.036]",clear,"[-0.100, -0.034]",clear,"[-0.107, -0.033]",clear,False
+residualization,Gradient boosting: residualized minus speed only,macro-F1 (0-2),-0.045,"[-0.096, +0.006]",not clear,"[-0.094, +0.005]",not clear,"[-0.096, +0.006]",not clear,False
+residualization,Gradient boosting: residualized minus speed only,QWK,-0.067,"[-0.120, -0.012]",clear,"[-0.119, -0.013]",clear,"[-0.133, -0.011]",clear,False
+BMCLab -> PD-GaM,Logistic regression: raw minus speed only,macro-F1 (0-2),-0.118,"[-0.163, -0.065]",clear,"[-0.167, -0.066]",clear,"[-0.172, -0.065]",clear,False
+BMCLab -> PD-GaM,Logistic regression: raw minus speed only,QWK,-0.1,"[-0.137, -0.058]",clear,"[-0.140, -0.058]",clear,"[-0.202, -0.015]",clear,False
+BMCLab -> PD-GaM,Logistic regression: standardized minus raw speed only,macro-F1 (0-2),-0.034,"[-0.086, +0.019]",not clear,"[-0.086, +0.019]",not clear,"[-0.085, +0.018]",not clear,False
+BMCLab -> PD-GaM,Logistic regression: standardized minus raw speed only,QWK,-0.049,"[-0.101, +0.007]",not clear,"[-0.105, +0.008]",not clear,"[-0.124, +0.018]",not clear,False
+BMCLab -> PD-GaM,Logistic regression: standardized minus raw,macro-F1 (0-2),0.084,"[+0.023, +0.137]",clear,"[+0.025, +0.139]",clear,"[+0.024, +0.145]",clear,False
+BMCLab -> PD-GaM,Logistic regression: standardized minus raw,QWK,0.051,"[+0.003, +0.095]",clear,"[+0.002, +0.100]",clear,"[-0.007, +0.121]",not clear,True
+PD-GaM -> BMCLab,Logistic regression: raw minus speed only,macro-F1 (0-2),-0.355,"[-0.497, -0.209]",clear,"[-0.500, -0.202]",clear,"[-0.500, -0.202]",clear,False
+PD-GaM -> BMCLab,Logistic regression: raw minus speed only,QWK,-0.287,"[-0.391, -0.138]",clear,"[-0.394, -0.146]",clear,"[-0.394, -0.146]",clear,False
+PD-GaM -> BMCLab,Logistic regression: standardized minus raw speed only,macro-F1 (0-2),0.056,"[-0.038, +0.156]",not clear,"[-0.036, +0.153]",not clear,"[-0.036, +0.153]",not clear,False
+PD-GaM -> BMCLab,Logistic regression: standardized minus raw speed only,QWK,-0.043,"[-0.224, +0.097]",not clear,"[-0.208, +0.094]",not clear,"[-0.208, +0.094]",not clear,False
+PD-GaM -> BMCLab,Logistic regression: standardized minus raw,macro-F1 (0-2),0.411,"[+0.214, +0.575]",clear,"[+0.228, +0.578]",clear,"[+0.228, +0.578]",clear,False
+PD-GaM -> BMCLab,Logistic regression: standardized minus raw,QWK,0.244,"[+0.027, +0.417]",clear,"[+0.045, +0.423]",clear,"[+0.045, +0.423]",clear,False
+within BMCLab,Logistic regression minus speed only,macro-F1 (0-2),-0.117,"[-0.210, -0.019]",clear,"[-0.209, -0.014]",clear,"[-0.209, -0.014]",clear,False
+within BMCLab,Logistic regression minus speed only,QWK,-0.222,"[-0.402, -0.060]",clear,"[-0.399, -0.058]",clear,"[-0.399, -0.058]",clear,False
+BMCLab -> PD-GaM,Ordinal LR: raw minus speed only,macro-F1 (0-2),-0.13,"[-0.180, -0.080]",clear,"[-0.179, -0.077]",clear,"[-0.181, -0.077]",clear,False
+BMCLab -> PD-GaM,Ordinal LR: raw minus speed only,QWK,-0.111,"[-0.149, -0.070]",clear,"[-0.150, -0.071]",clear,"[-0.218, -0.024]",clear,False
+BMCLab -> PD-GaM,Ordinal LR: standardized minus raw speed only,macro-F1 (0-2),-0.012,"[-0.056, +0.034]",not clear,"[-0.056, +0.033]",not clear,"[-0.055, +0.032]",not clear,False
+BMCLab -> PD-GaM,Ordinal LR: standardized minus raw speed only,QWK,-0.018,"[-0.066, +0.035]",not clear,"[-0.070, +0.035]",not clear,"[-0.095, +0.048]",not clear,False
+BMCLab -> PD-GaM,Ordinal LR: standardized minus raw,macro-F1 (0-2),0.118,"[+0.063, +0.170]",clear,"[+0.063, +0.171]",clear,"[+0.064, +0.174]",clear,False
+BMCLab -> PD-GaM,Ordinal LR: standardized minus raw,QWK,0.093,"[+0.044, +0.141]",clear,"[+0.046, +0.140]",clear,"[+0.040, +0.165]",clear,False
+PD-GaM -> BMCLab,Ordinal LR: raw minus speed only,macro-F1 (0-2),-0.438,"[-0.562, -0.304]",clear,"[-0.555, -0.307]",clear,"[-0.555, -0.307]",clear,False
+PD-GaM -> BMCLab,Ordinal LR: raw minus speed only,QWK,-0.372,"[-0.481, -0.238]",clear,"[-0.482, -0.237]",clear,"[-0.482, -0.237]",clear,False
+PD-GaM -> BMCLab,Ordinal LR: standardized minus raw speed only,macro-F1 (0-2),0.075,"[-0.029, +0.179]",not clear,"[-0.022, +0.169]",not clear,"[-0.022, +0.169]",not clear,False
+PD-GaM -> BMCLab,Ordinal LR: standardized minus raw speed only,QWK,0.022,"[-0.168, +0.160]",not clear,"[-0.156, +0.157]",not clear,"[-0.156, +0.157]",not clear,False
+PD-GaM -> BMCLab,Ordinal LR: standardized minus raw,macro-F1 (0-2),0.513,"[+0.342, +0.661]",clear,"[+0.346, +0.654]",clear,"[+0.346, +0.654]",clear,False
+PD-GaM -> BMCLab,Ordinal LR: standardized minus raw,QWK,0.394,"[+0.218, +0.534]",clear,"[+0.228, +0.535]",clear,"[+0.228, +0.535]",clear,False
+within BMCLab,Ordinal LR minus speed only,macro-F1 (0-2),-0.08,"[-0.199, +0.025]",not clear,"[-0.192, +0.027]",not clear,"[-0.192, +0.027]",not clear,False
+within BMCLab,Ordinal LR minus speed only,QWK,-0.121,"[-0.245, -0.026]",clear,"[-0.237, -0.024]",clear,"[-0.237, -0.024]",clear,False
+BMCLab -> PD-GaM,SVM (RBF): raw minus speed only,macro-F1 (0-2),-0.201,"[-0.244, -0.155]",clear,"[-0.245, -0.153]",clear,"[-0.245, -0.154]",clear,False
+BMCLab -> PD-GaM,SVM (RBF): raw minus speed only,QWK,-0.25,"[-0.324, -0.174]",clear,"[-0.329, -0.177]",clear,"[-0.376, -0.141]",clear,False
+BMCLab -> PD-GaM,SVM (RBF): standardized minus raw speed only,macro-F1 (0-2),-0.004,"[-0.045, +0.031]",not clear,"[-0.043, +0.033]",not clear,"[-0.043, +0.033]",not clear,False
+BMCLab -> PD-GaM,SVM (RBF): standardized minus raw speed only,QWK,0.002,"[-0.040, +0.044]",not clear,"[-0.038, +0.044]",not clear,"[-0.066, +0.060]",not clear,False
+BMCLab -> PD-GaM,SVM (RBF): standardized minus raw,macro-F1 (0-2),0.197,"[+0.147, +0.244]",clear,"[+0.148, +0.243]",clear,"[+0.148, +0.242]",clear,False
+BMCLab -> PD-GaM,SVM (RBF): standardized minus raw,QWK,0.252,"[+0.191, +0.318]",clear,"[+0.191, +0.321]",clear,"[+0.181, +0.340]",clear,False
+PD-GaM -> BMCLab,SVM (RBF): raw minus speed only,macro-F1 (0-2),-0.156,"[-0.271, -0.047]",clear,"[-0.272, -0.046]",clear,"[-0.272, -0.046]",clear,False
+PD-GaM -> BMCLab,SVM (RBF): raw minus speed only,QWK,-0.157,"[-0.288, -0.024]",clear,"[-0.293, -0.025]",clear,"[-0.293, -0.025]",clear,False
+PD-GaM -> BMCLab,SVM (RBF): standardized minus raw speed only,macro-F1 (0-2),0.066,"[-0.037, +0.176]",not clear,"[-0.032, +0.169]",not clear,"[-0.032, +0.169]",not clear,False
+PD-GaM -> BMCLab,SVM (RBF): standardized minus raw speed only,QWK,-0.038,"[-0.209, +0.110]",not clear,"[-0.204, +0.107]",not clear,"[-0.204, +0.107]",not clear,False
+PD-GaM -> BMCLab,SVM (RBF): standardized minus raw,macro-F1 (0-2),0.222,"[+0.065, +0.365]",clear,"[+0.071, +0.365]",clear,"[+0.071, +0.365]",clear,False
+PD-GaM -> BMCLab,SVM (RBF): standardized minus raw,QWK,0.119,"[-0.101, +0.323]",not clear,"[-0.078, +0.329]",not clear,"[-0.078, +0.329]",not clear,False
+within BMCLab,SVM (RBF) minus speed only,macro-F1 (0-2),-0.097,"[-0.211, +0.027]",not clear,"[-0.215, +0.030]",not clear,"[-0.215, +0.030]",not clear,False
+within BMCLab,SVM (RBF) minus speed only,QWK,-0.13,"[-0.297, +0.019]",not clear,"[-0.298, +0.025]",not clear,"[-0.298, +0.025]",not clear,False
+BMCLab -> PD-GaM,SVM (linear): raw minus speed only,macro-F1 (0-2),-0.183,"[-0.226, -0.138]",clear,"[-0.226, -0.140]",clear,"[-0.226, -0.139]",clear,False
+BMCLab -> PD-GaM,SVM (linear): raw minus speed only,QWK,-0.183,"[-0.226, -0.145]",clear,"[-0.228, -0.145]",clear,"[-0.298, -0.086]",clear,False
+BMCLab -> PD-GaM,SVM (linear): standardized minus raw speed only,macro-F1 (0-2),-0.039,"[-0.077, +0.000]",not clear,"[-0.077, -0.001]",clear,"[-0.076, -0.001]",clear,False
+BMCLab -> PD-GaM,SVM (linear): standardized minus raw speed only,QWK,-0.071,"[-0.132, -0.007]",clear,"[-0.134, -0.009]",clear,"[-0.154, +0.002]",not clear,True
+BMCLab -> PD-GaM,SVM (linear): standardized minus raw,macro-F1 (0-2),0.144,"[+0.106, +0.187]",clear,"[+0.104, +0.186]",clear,"[+0.103, +0.186]",clear,False
+BMCLab -> PD-GaM,SVM (linear): standardized minus raw,QWK,0.113,"[+0.058, +0.164]",clear,"[+0.060, +0.163]",clear,"[+0.047, +0.195]",clear,False
+PD-GaM -> BMCLab,SVM (linear): raw minus speed only,macro-F1 (0-2),-0.079,"[-0.165, +0.019]",not clear,"[-0.164, +0.018]",not clear,"[-0.164, +0.018]",not clear,False
+PD-GaM -> BMCLab,SVM (linear): raw minus speed only,QWK,-0.13,"[-0.253, -0.031]",clear,"[-0.249, -0.026]",clear,"[-0.249, -0.026]",clear,False
+PD-GaM -> BMCLab,SVM (linear): standardized minus raw speed only,macro-F1 (0-2),0.007,"[-0.110, +0.139]",not clear,"[-0.112, +0.130]",not clear,"[-0.112, +0.130]",not clear,False
+PD-GaM -> BMCLab,SVM (linear): standardized minus raw speed only,QWK,-0.127,"[-0.320, +0.048]",not clear,"[-0.311, +0.049]",not clear,"[-0.311, +0.049]",not clear,False
+PD-GaM -> BMCLab,SVM (linear): standardized minus raw,macro-F1 (0-2),0.085,"[-0.009, +0.181]",not clear,"[-0.006, +0.181]",not clear,"[-0.006, +0.181]",not clear,False
+PD-GaM -> BMCLab,SVM (linear): standardized minus raw,QWK,0.003,"[-0.149, +0.151]",not clear,"[-0.143, +0.157]",not clear,"[-0.143, +0.157]",not clear,False
+within BMCLab,SVM (linear) minus speed only,macro-F1 (0-2),-0.066,"[-0.176, +0.048]",not clear,"[-0.172, +0.052]",not clear,"[-0.172, +0.052]",not clear,False
+within BMCLab,SVM (linear) minus speed only,QWK,-0.069,"[-0.199, +0.033]",not clear,"[-0.196, +0.034]",not clear,"[-0.196, +0.034]",not clear,False
+BMCLab -> PD-GaM,Random forest: raw minus speed only,macro-F1 (0-2),-0.112,"[-0.164, -0.054]",clear,"[-0.164, -0.057]",clear,"[-0.164, -0.056]",clear,False
+BMCLab -> PD-GaM,Random forest: raw minus speed only,QWK,-0.134,"[-0.200, -0.069]",clear,"[-0.198, -0.068]",clear,"[-0.243, -0.042]",clear,False
+BMCLab -> PD-GaM,Random forest: standardized minus raw speed only,macro-F1 (0-2),-0.001,"[-0.041, +0.043]",not clear,"[-0.042, +0.040]",not clear,"[-0.043, +0.044]",not clear,False
+BMCLab -> PD-GaM,Random forest: standardized minus raw speed only,QWK,-0.007,"[-0.069, +0.050]",not clear,"[-0.069, +0.049]",not clear,"[-0.083, +0.058]",not clear,False
+BMCLab -> PD-GaM,Random forest: standardized minus raw,macro-F1 (0-2),0.111,"[+0.069, +0.160]",clear,"[+0.068, +0.157]",clear,"[+0.069, +0.159]",clear,False
+BMCLab -> PD-GaM,Random forest: standardized minus raw,QWK,0.127,"[+0.068, +0.188]",clear,"[+0.068, +0.187]",clear,"[+0.062, +0.208]",clear,False
+PD-GaM -> BMCLab,Random forest: raw minus speed only,macro-F1 (0-2),-0.39,"[-0.514, -0.254]",clear,"[-0.515, -0.256]",clear,"[-0.515, -0.256]",clear,False
+PD-GaM -> BMCLab,Random forest: raw minus speed only,QWK,-0.364,"[-0.483, -0.220]",clear,"[-0.489, -0.220]",clear,"[-0.489, -0.220]",clear,False
+PD-GaM -> BMCLab,Random forest: standardized minus raw speed only,macro-F1 (0-2),0.122,"[+0.037, +0.225]",clear,"[+0.033, +0.215]",clear,"[+0.033, +0.215]",clear,False
+PD-GaM -> BMCLab,Random forest: standardized minus raw speed only,QWK,0.046,"[-0.134, +0.179]",not clear,"[-0.129, +0.180]",not clear,"[-0.129, +0.180]",not clear,False
+PD-GaM -> BMCLab,Random forest: standardized minus raw,macro-F1 (0-2),0.512,"[+0.332, +0.680]",clear,"[+0.338, +0.671]",clear,"[+0.338, +0.671]",clear,False
+PD-GaM -> BMCLab,Random forest: standardized minus raw,QWK,0.41,"[+0.232, +0.560]",clear,"[+0.233, +0.568]",clear,"[+0.233, +0.568]",clear,False
+within BMCLab,Random forest minus speed only,macro-F1 (0-2),-0.062,"[-0.147, +0.035]",not clear,"[-0.150, +0.031]",not clear,"[-0.150, +0.031]",not clear,False
+within BMCLab,Random forest minus speed only,QWK,-0.149,"[-0.300, -0.030]",clear,"[-0.304, -0.032]",clear,"[-0.304, -0.032]",clear,False
+BMCLab -> PD-GaM,Gradient boosting: raw minus speed only,macro-F1 (0-2),-0.065,"[-0.117, -0.003]",clear,"[-0.119, -0.008]",clear,"[-0.119, -0.008]",clear,True
+BMCLab -> PD-GaM,Gradient boosting: raw minus speed only,QWK,-0.088,"[-0.148, -0.026]",clear,"[-0.147, -0.029]",clear,"[-0.196, +0.001]",not clear,False
+BMCLab -> PD-GaM,Gradient boosting: standardized minus raw speed only,macro-F1 (0-2),-0.021,"[-0.059, +0.024]",not clear,"[-0.062, +0.021]",not clear,"[-0.062, +0.021]",not clear,False
+BMCLab -> PD-GaM,Gradient boosting: standardized minus raw speed only,QWK,-0.06,"[-0.131, +0.005]",not clear,"[-0.136, +0.007]",not clear,"[-0.153, +0.018]",not clear,False
+BMCLab -> PD-GaM,Gradient boosting: standardized minus raw,macro-F1 (0-2),0.044,"[+0.001, +0.087]",clear,"[+0.004, +0.088]",clear,"[+0.003, +0.089]",clear,True
+BMCLab -> PD-GaM,Gradient boosting: standardized minus raw,QWK,0.028,"[-0.037, +0.100]",not clear,"[-0.040, +0.095]",not clear,"[-0.042, +0.110]",not clear,False
+PD-GaM -> BMCLab,Gradient boosting: raw minus speed only,macro-F1 (0-2),-0.169,"[-0.272, -0.075]",clear,"[-0.275, -0.071]",clear,"[-0.275, -0.071]",clear,False
+PD-GaM -> BMCLab,Gradient boosting: raw minus speed only,QWK,-0.183,"[-0.353, -0.044]",clear,"[-0.359, -0.029]",clear,"[-0.359, -0.029]",clear,False
+PD-GaM -> BMCLab,Gradient boosting: standardized minus raw speed only,macro-F1 (0-2),0.02,"[-0.068, +0.119]",not clear,"[-0.067, +0.120]",not clear,"[-0.067, +0.120]",not clear,False
+PD-GaM -> BMCLab,Gradient boosting: standardized minus raw speed only,QWK,-0.112,"[-0.281, +0.041]",not clear,"[-0.267, +0.032]",not clear,"[-0.267, +0.032]",not clear,False
+PD-GaM -> BMCLab,Gradient boosting: standardized minus raw,macro-F1 (0-2),0.189,"[+0.068, +0.316]",clear,"[+0.070, +0.316]",clear,"[+0.070, +0.316]",clear,False
+PD-GaM -> BMCLab,Gradient boosting: standardized minus raw,QWK,0.071,"[-0.141, +0.281]",not clear,"[-0.140, +0.285]",not clear,"[-0.140, +0.285]",not clear,False
+within BMCLab,Gradient boosting minus speed only,macro-F1 (0-2),-0.13,"[-0.231, -0.025]",clear,"[-0.229, -0.025]",clear,"[-0.229, -0.025]",clear,False
+within BMCLab,Gradient boosting minus speed only,QWK,-0.247,"[-0.389, -0.119]",clear,"[-0.391, -0.114]",clear,"[-0.391, -0.114]",clear,False

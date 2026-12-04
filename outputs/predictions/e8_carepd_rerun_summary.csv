@@ -1,0 +1,10 @@
+run,Macro-F1 (0-3),Macro-F1 (0-2),QWK
+"CARE-PD code, seed 0",0.729976,0.678219,0.720347
+"CARE-PD code, seed 1",0.737899,0.694976,0.735905
+"CARE-PD code, seed 2",0.732024,0.68095,0.725116
+"Ours, 20 stored copies",0.730801,0.685513,0.733508
+"Ours, epochs chosen per fold",0.736338,0.692895,0.729105
+Speed only,0.638175,0.644327,0.714964
+"CARE-PD code, mean of 3 seeds",0.733299,0.684715,0.727123
+"CARE-PD code, lowest seed",0.729976,0.678219,0.720347
+"CARE-PD code, highest seed",0.737899,0.694976,0.735905

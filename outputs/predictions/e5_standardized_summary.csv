@@ -1,0 +1,15 @@
+direction,model,raw features,standardized per cohort,standardized minus raw,standardized minus raw speed only,against raw speed only,"QWK, standardized","QWK, raw",walks predicted 3
+PD-GaM -> BMCLab,Speed only (speed + flag),0.619,"0.676 [0.542, 0.788]","+0.057 [-0.030, +0.151]","+0.057 [-0.030, +0.151]",not clear,0.643,0.631,16
+PD-GaM -> BMCLab,Logistic regression,0.264,"0.675 [0.522, 0.796]","+0.411 [+0.214, +0.575]","+0.056 [-0.038, +0.156]",not clear,0.588,0.344,6
+PD-GaM -> BMCLab,Ordinal LR,0.181,"0.693 [0.547, 0.798]","+0.513 [+0.342, +0.661]","+0.075 [-0.029, +0.179]",not clear,0.654,0.259,6
+PD-GaM -> BMCLab,SVM (RBF),0.462,"0.685 [0.509, 0.820]","+0.222 [+0.065, +0.365]","+0.066 [-0.037, +0.176]",not clear,0.593,0.474,1
+PD-GaM -> BMCLab,SVM (linear),0.54,"0.625 [0.444, 0.783]","+0.085 [-0.009, +0.181]","+0.007 [-0.110, +0.139]",not clear,0.505,0.501,1
+PD-GaM -> BMCLab,Random forest,0.229,"0.741 [0.589, 0.859]","+0.512 [+0.332, +0.680]","+0.122 [+0.037, +0.225]",clearly higher,0.678,0.267,1
+PD-GaM -> BMCLab,Gradient boosting,0.45,"0.638 [0.468, 0.776]","+0.189 [+0.068, +0.316]","+0.020 [-0.068, +0.119]",not clear,0.519,0.448,0
+BMCLab -> PD-GaM,Speed only (speed + flag),0.649,"0.632 [0.576, 0.677]","-0.017 [-0.065, +0.038]","-0.017 [-0.065, +0.038]",not clear,0.634,0.648,0
+BMCLab -> PD-GaM,Logistic regression,0.531,"0.615 [0.558, 0.662]","+0.084 [+0.023, +0.137]","-0.034 [-0.086, +0.019]",not clear,0.6,0.549,0
+BMCLab -> PD-GaM,Ordinal LR,0.519,"0.637 [0.581, 0.683]","+0.118 [+0.063, +0.170]","-0.012 [-0.056, +0.034]",not clear,0.63,0.538,0
+BMCLab -> PD-GaM,SVM (RBF),0.448,"0.645 [0.573, 0.700]","+0.197 [+0.147, +0.244]","-0.004 [-0.045, +0.031]",not clear,0.65,0.398,0
+BMCLab -> PD-GaM,SVM (linear),0.466,"0.610 [0.549, 0.653]","+0.144 [+0.106, +0.187]","-0.039 [-0.077, +0.000]",not clear,0.578,0.465,0
+BMCLab -> PD-GaM,Random forest,0.537,"0.648 [0.583, 0.699]","+0.111 [+0.069, +0.160]","-0.001 [-0.041, +0.043]",not clear,0.641,0.514,0
+BMCLab -> PD-GaM,Gradient boosting,0.584,"0.628 [0.567, 0.682]","+0.044 [+0.001, +0.087]","-0.021 [-0.059, +0.024]",not clear,0.588,0.56,0

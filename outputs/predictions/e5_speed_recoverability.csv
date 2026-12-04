@@ -1,0 +1,5 @@
+,out-of-fold R2 for speed
+ridge all 13,-0.028
+forest all 13,0.759
+ridge 10 non-pace,-0.028
+forest 10 non-pace,0.686

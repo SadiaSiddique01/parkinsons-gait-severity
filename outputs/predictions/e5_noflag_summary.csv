@@ -1,0 +1,4 @@
+model,macro-F1 (0-2): with flag,macro-F1 (0-2): without flag,macro-F1 (0-2): without minus with,QWK: with flag,QWK: without flag,QWK: without minus with,macro-F1 (0-3): with flag,macro-F1 (0-3): without flag,macro-F1 (0-3): without minus with,score-3 walks found: with flag,score-3 walks found: without flag,false score 3: with / without
+Speed only,0.644,0.625,"-0.019 [-0.044, +0.004]",0.716,0.711,"-0.005 [-0.023, +0.011]",0.641,0.602,"-0.039 [-0.079, +0.009]",23 of 35,25 of 35,15 / 34
+Logistic regression,0.656,0.655,"-0.002 [-0.009, +0.005]",0.73,0.726,"-0.003 [-0.015, +0.007]",0.652,0.658,"+0.006 [-0.002, +0.012]",23 of 35,23 of 35,14 / 11
+Ordinal LR,0.666,0.665,"-0.001 [-0.009, +0.008]",0.728,0.732,"+0.003 [-0.007, +0.014]",0.659,0.663,"+0.004 [-0.013, +0.021]",23 of 35,24 of 35,14 / 14

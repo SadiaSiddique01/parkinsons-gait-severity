@@ -1,0 +1,5 @@
+model,walks,pooled,"per-participant mean, all four classes","per-participant mean, true or predicted classes (scikit-learn default)","per-participant mean, true classes only"
+MixSTE (fixed epochs),"all 1,701 walks",0.727,0.399 (SD 0.135),0.568 (SD 0.187),0.622 (SD 0.184)
+MixSTE (fixed epochs),"1,700 walks (CARE-PD set)",0.731,0.399 (SD 0.135),0.568 (SD 0.187),0.622 (SD 0.183)
+Random forest (seed 42),"all 1,701 walks",0.666,0.394 (SD 0.112),0.552 (SD 0.154),0.613 (SD 0.145)
+Random forest (seed 42),"1,700 walks (CARE-PD set)",0.664,0.394 (SD 0.112),0.552 (SD 0.154),0.613 (SD 0.145)
