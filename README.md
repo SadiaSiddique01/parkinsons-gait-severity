@@ -1,110 +1,116 @@
-# Parkinson's gait severity from 3D walking data
+# Participant-independent gait severity estimation in Parkinson's disease
 
-ICS 502 Machine Learning term project, KFUPM. Sadia Siddique (202603280).
+Code for the paper *"Participant-Independent Gait Severity Estimation in Parkinson's Disease from Markerless 3D
+Motion"* (S. Siddique and H. A. Al-Jamimi, KFUPM). It predicts the MDS-UPDRS item 3.10 gait score (0–3) from the 3D
+walking sequences of the CARE-PD benchmark and asks three questions:
 
-The project predicts the MDS-UPDRS item 3.10 gait score (0 to 3) of people with Parkinson's disease from the 3D
-walking sequences of the CARE-PD dataset (PD-GaM cohort: 30 participants, 1,701 walks). Each walk is turned into 14
-gait features, and the models are evaluated with leave-one-participant-out cross-validation, using the folds released
-with CARE-PD.
+1. Do interpretable gait features predict the score better than **walking speed alone**?
+2. How much of their information is **shared with speed**?
+3. Do the models **transfer between capture systems** (video-based PD-GaM and motion-capture BMCLab)?
 
-## Contents
+A frozen pretrained motion encoder (MixSTE) with a linear head is included as a learned-representation comparator.
 
-| Path | What it is |
-|---|---|
-| `notebooks/01_exploration.ipynb` | Loads the data, computes joint positions and the 14 gait features, and runs the data checks (Milestone 2 report, Sections 3 and 4) |
-| `notebooks/02_models.ipynb` | Baselines, logistic regression, ordinal logistic regression, SVM, random forest and gradient boosting, with nested cross-validation and bootstrap confidence intervals (experiment E1) |
-| `notebooks/03_milestone3_analyses.ipynb` | Record-wise versus participant-wise splitting (E3), feature importance (E2), ablations without speed, without the pace group and with the 9 consistent features, the second cohort BMCLab (E4), and the error analysis (Milestone 3 report, Sections 8 and 9) |
-| `outputs/features/` | `pdgam_walks.csv` (one row per walk), `pdgam_features.csv` (the 14 features of every PD-GaM walk) and `bmclab_features.csv` (the same for BMCLab), written by notebook 1 |
-| `outputs/figures/` | Figures 1 to 5 and 7 (facing direction), written by notebook 1; Figure 6 (all models compared), written by notebook 2; Figures 8 to 11 (feature importance, permutation importance, confusion matrices, per-person accuracy), written by notebook 3 |
-| `outputs/predictions/` | The test prediction of every walk for each model (`pred_b1.csv`, `pred_lr.csv`, `pred_olr.csv`, `pred_svm.csv`, `pred_rf_seed42.csv` to `pred_rf_seed46.csv`, `pred_gb.csv`) and the summary table `e1_summary.csv`, written by notebook 2; the E3 (`e3_*`), E2 (`e2_*`), ablation (`ablation_*`) and BMCLab (`e4_*`) predictions and summaries, written by notebook 3 |
-| `requirements.txt` | Python packages, with the versions used |
+## Notebooks
 
-All three notebooks are saved with their outputs, so the results can be read without running anything.
+Run them in order. Each notebook starts with an **"At a glance"** table: what it does, why, the protocol, the
+metrics, the key results, the files it writes and its run time.
 
-## How to run
+| Notebook | What it does | Paper | Run time |
+|---|---|---|---|
+| `01_data_and_features.ipynb` | Loads CARE-PD, computes 14 gait features + a no-steps flag per walk, checks the data | Sections III–IV, Figs. 1–5 | ~30 s (+ ~250 MB download on the first run) |
+| `02_within_cohort_models.ipynb` | Speed-only and majority baselines, five classifiers, nested leave-one-participant-out on PD-GaM | Within-cohort table, Fig. 6 | ~35 min |
+| `03_leakage_ablations_and_bmclab.ipynb` | Record- vs participant-wise splitting, feature importance, ablations, BMCLab, errors | Table S1, ablations, BMCLab and direct transfer | ~25 min |
+| `04_speed_control_and_recording_level.ipynb` | Speed matching, speed residualization, recording level, cross-cohort diagnosis, first linear SVM | Tables VIII–XI, Fig. 7 | ~1 min (saved results) |
+| `05_transfer_and_robustness.ipynb` | Wider-grid linear SVM, MixSTE vs speed, intervals, reverse transfer, standardization, robustness | Within-cohort and cross-cohort tables, Tables S1–S9 | ~2 min (saved results) |
+| `06_revision_analyses.ipynb` | Revision analyses from saved predictions: MixSTE at recording level and on speed-matched pairs, pooled vs per-participant scoring, pace ablation by metric, merged cross-cohort table, figures with all models, supplementary tables | Revised tables and Figs. 6–7 | ~1.5 min |
+| `07_mixste_encoder.ipynb` | SMPL → 2D virtual views → frozen MixSTE embeddings → linear head (CARE-PD's fixed epochs and nested epochs) | MixSTE rows, Methods | ~1 min (+ ~30 s first run) |
+| `08_carepd_rerun_three_seeds.ipynb` | CARE-PD's released MixSTE code, rerun on a SLURM cluster with three seeds: training curves, scores per seed, comparison with notebook 07 | MixSTE comparison | a few seconds (saved results) |
 
-You need Python 3.12 or newer, and an internet connection for the first run.
+All times are for a 12-core laptop CPU. Notebooks 04–07 read saved results where training would be slow; delete the
+corresponding file in `outputs/` to recompute it. Notebook 08 only reads saved results: its training took about 14 GPU-hours
+per seed, and the job files are in `slurm/`.
+
+**All notebooks are saved with their outputs, so the results can be read without running anything.** To run them, start with
+notebook 01, which downloads the data. Notebooks 02–06 and 08 also run on their own, because the feature tables and
+predictions they read are in `outputs/`. Notebook 07 needs the data downloaded by notebook 01.
+
+## Evaluation in short
+
+- **Test data:** leave-one-participant-out on CARE-PD's released folds (30 PD-GaM participants, 1,701 walks; 23 BMCLab
+  participants, 781 walks). Every walk is predicted once by a model that never saw its participant.
+- **Validation data:** inside each outer fold, five participant groups (`StratifiedGroupKFold`) choose the settings;
+  imputation, scaling and class weights are refitted on every training split.
+- **Metrics:** macro-F1 over scores 0–2 and quadratic weighted kappa (primary), macro-F1 over scores 0–3 (CARE-PD's
+  headline metric), all pooled over walks.
+- **Uncertainty:** 95% participant-bootstrap intervals, 1,000 resamples, seed 42 (PD-GaM stratified for the two
+  score-3 participants, BMCLab plain); a difference is *clear* when its paired interval excludes zero.
+
+## Main results (PD-GaM, macro-F1 0–2 / QWK)
+
+| Model | Macro-F1 (0–2) | QWK |
+|---|---|---|
+| Speed only (speed + no-steps flag) | 0.644 | 0.716 |
+| Best classical model (linear SVM, wider grid) | 0.673 | 0.741 |
+| Frozen MixSTE + linear probe | 0.685 | 0.732 |
+
+No model is clearly better than speed alone on the primary metrics. MixSTE reproduces CARE-PD's published value
+(macro-F1 0–3: 0.731 on the 1,700 walks CARE-PD evaluates, published ≈ 0.73). CARE-PD's own code, rerun with three seeds,
+gives 0.730, 0.738 and 0.732 on the same walks (notebook 08). Details, intervals and the cross-cohort results are in the
+notebooks.
+
+## Setup
 
 ```bash
 git clone https://github.com/SadiaSiddique01/parkinsons-gait-severity.git
 cd parkinsons-gait-severity
-python3 -m venv .venv                # on Windows: python -m venv .venv
-source .venv/bin/activate            # on Windows: .venv\Scripts\activate
-pip install -r requirements.txt
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt          # PyTorch is only needed for notebook 07
 jupyter lab
 ```
 
-Then open the notebooks in order and run all cells (Run > Run All Cells):
-
-1. `notebooks/01_exploration.ipynb` first downloads the data (about 250 MB, see below; only on the first run) and then
-   takes about one minute. It rewrites the files in `outputs/features/` and `outputs/figures/`.
-2. `notebooks/02_models.ipynb` takes about 40 minutes on a 12-core laptop (longer on fewer cores). Most of it is the
-   random forest, which is run with five seeds. For a quick check, set `RF_SEEDS = [42]` in section 19; the notebook
-   then takes about 15 minutes. It rewrites the files in `outputs/predictions/` and Figure 6.
-3. `notebooks/03_milestone3_analyses.ipynb` takes about 30 minutes on the first run; it saves the trained fold models
-   in `outputs/models/` (ignored by git) and reuses them afterwards, so a second run takes a few minutes. It reads the
-   E1 predictions written by notebook 2 and rewrites its own files in `outputs/predictions/` and Figures 8 to 11.
-
-Notebook 2 can also be run on its own, because `outputs/features/pdgam_features.csv` is already in the repository. In
-that case it downloads only the small fold file.
-
-To run the notebooks from the command line instead:
+To run a notebook from the command line:
 
 ```bash
-jupyter nbconvert --to notebook --execute --inplace notebooks/01_exploration.ipynb
-jupyter nbconvert --to notebook --execute --inplace notebooks/02_models.ipynb
-jupyter nbconvert --to notebook --execute --inplace notebooks/03_milestone3_analyses.ipynb
+jupyter nbconvert --to notebook --execute --inplace notebooks/02_within_cohort_models.ipynb
 ```
 
-All random steps use the seed 42, so a new run gives the same numbers.
+All random steps use seed 42; rerunning the notebooks reproduces the saved files byte for byte.
 
-## Data
+## Folders
 
-The data are not stored in this repository. Notebook 1 downloads them into `data/` and `assets/smpl/`, which git
-ignores:
-
-| File | Source |
+| Folder | Content |
 |---|---|
-| `PD-GaM_canonical.pkl`, `BMCLab_canonical.pkl`, `PD-GaM_30fold_participants.pkl`, `BMCLab_23fold_participants.pkl` | CARE-PD on Hugging Face: https://huggingface.co/datasets/vida-adl/CARE-PD |
-| `SMPL_NEUTRAL.pkl` (the SMPL template body) | The CARE-PD code repository: https://github.com/TaatiTeam/CARE-PD |
+| `notebooks/` | The eight notebooks above |
+| `outputs/features/` | Feature tables (one row per walk) written by notebook 01 |
+| `outputs/predictions/` | Out-of-fold predictions and result tables; the prefix shows the notebook (`pred_*`, `e1`–`e4`: 02–04; `e5_`: 05; `e6_`: 06; `encoder_pred_*`: 07; `e8_`: 08) |
+| `outputs/figures/` | All figures |
+| `outputs/tables/` | Supplementary tables (LaTeX), written by notebook 06 |
+| `outputs/encoder/` | Frozen MixSTE clip embeddings (computed once on a GPU; the code is in notebook 07) |
+| `slurm/` | Job files of the cluster run reported in notebook 08; not needed to run the notebooks |
+| `data/`, `assets/` | Downloaded data, SMPL model and large intermediate files (not in the repository) |
 
-CARE-PD is released for non-commercial research; its terms of use are on the Hugging Face page. The CSV files in
-`outputs/` are derived from it and are shared here for the course assessment only. The SMPL body model has its own
-licence (https://smpl.is.tue.mpg.de).
+## Data availability
 
-## Results of notebook 2 (experiment E1)
+The project uses the public **CARE-PD** dataset (cohorts PD-GaM and BMCLab):
 
-Macro-F1 over scores 0 to 3, pooled over the 1,701 test predictions, with 95% participant-bootstrap intervals:
+- Hugging Face: https://huggingface.co/datasets/vida-adl/CARE-PD
+- Borealis Dataverse: https://doi.org/10.5683/SP3/TWIKMK
 
-| Model | Macro-F1 | 95% CI |
+The data are not stored in this repository. Notebook 01 downloads the files it needs (about 250 MB) from the links below; no
+account is needed.
+
+| Item | Source | Terms |
 |---|---|---|
-| B0: always the most common score | 0.158 | |
-| B1: speed + no-steps flag (logistic regression) | 0.641 | 0.588 to 0.695 |
-| Logistic regression, 15 inputs | 0.652 | 0.587 to 0.718 |
-| Ordinal logistic regression (Frank and Hall) | 0.659 | 0.594 to 0.727 |
-| SVM, RBF kernel | 0.652 | 0.591 to 0.714 |
-| Random forest, 300 trees (seed 42; five seeds: 0.655 to 0.666) | 0.666 | 0.597 to 0.738 |
-| Gradient boosting (`HistGradientBoostingClassifier`) | 0.660 | 0.591 to 0.728 |
+| CARE-PD (SMPL pickles, fold files) | https://huggingface.co/datasets/vida-adl/CARE-PD | Non-commercial research use |
+| SMPL template body | https://github.com/TaatiTeam/CARE-PD | SMPL licence, https://smpl.is.tue.mpg.de |
+| Human3.6M joint regressor | CARE-PD repository (downloaded by notebook 07) | CARE-PD terms |
+| MixSTE weights (`best_epoch_cpn_81f.bin`) and model code | CARE-PD pretrained checkpoints and `model/mixste/` | Original authors' terms |
 
-None of the five models is clearly better than speed alone: the 95% intervals of their differences from B1 all
-include zero. The full table with all metrics is in `outputs/predictions/e1_summary.csv`, and Figure 6 shows the same
-results as a chart.
+The CSV files in `outputs/` are derived from CARE-PD. The code is released under the MIT licence (`LICENSE`).
 
-## Results of notebook 3 (Milestone 3)
+## References
 
-- **Record-wise splitting inflates every model** (E3): splitting by walk instead of by participant raises macro-F1 by
-  +0.055 (B1) to +0.106 (gradient boosting), every 95% interval above zero (`e3_summary.csv`).
-- **The pace group carries most of the signal** (E2): shuffling speed, cadence, step length and step time lowers
-  macro-F1 by 0.180 (logistic regression) and 0.160 (random forest); arm swing helps only for scores 0 vs 1; foot lift
-  and the no-steps flag only for score 3 (`e2_permutation.csv`, Figures 8 and 9).
-- **Ablations**: without the pace group, logistic regression scores 0.636 and the random forest 0.628, about the level
-  of speed alone; the 9 consistent features score 0.655 and 0.672 (`ablation_summary.csv`).
-- **BMCLab** (E4, macro-F1 over scores 0 to 2): within BMCLab, B1 scores highest (0.685); trained on PD-GaM and tested
-  on BMCLab, B1 keeps 0.619 while the five models fall to 0.181 to 0.462 (`e4_summary.csv`).
-- **Errors**: score 1 is the hardest to find (recall 0.51 to 0.59) and score 2 the least reliable prediction
-  (precision 0.51 to 0.56); the score-3 walks are found through the no-steps flag only (Figures 10 and 11).
-
-## Reference
-
-V. Adeli et al., "CARE-PD: A multi-site anonymized clinical dataset for Parkinson's disease gait assessment," in
-Advances in Neural Information Processing Systems (NeurIPS), Datasets and Benchmarks Track, 2025. arXiv:2510.04312.
+- V. Adeli *et al.*, "CARE-PD: A multi-site anonymized clinical dataset for Parkinson's disease gait assessment,"
+  NeurIPS Datasets and Benchmarks Track, 2025. arXiv:2510.04312.
+- J. Zhang, Z. Tu, J. Yang, Y. Chen and J. Yuan, "MixSTE: Seq2seq mixed spatio-temporal encoder for 3D human pose
+  estimation in video," CVPR, 2022, pp. 13232–13242.
