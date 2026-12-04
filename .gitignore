@@ -15,3 +15,14 @@ Thumbs.db
 
 # Trained models saved by notebook 3 (trained on CARE-PD data, so they stay local)
 outputs/models/
+
+# Earlier runs and backups that are not part of the results
+outputs/predictions/archive/
+*.bak
+
+# Local working folders and notes that are not part of the published code
+Parkinsonian_Gait_Severity_from_Markerless_3D_Motion/
+
+# Local secrets and a cloned copy of the cluster user guide
+.env
+slurm-users-guide/
