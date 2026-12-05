@@ -4,10 +4,10 @@ scipy==1.18.1
 pandas==3.0.5
 scikit-learn==1.9.0
 matplotlib==3.11.1
+seaborn>=0.13
 jupyterlab==4.6.3
 notebook==7.6.2
 ipykernel==7.3.0
 nbconvert==7.17.1
-# Notebook 07 only (frozen MixSTE encoder, linear head), CPU build:
+# Notebook 07 only (frozen MixSTE encoder, linear head). Install the CPU build separately:
 #   pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
-torch==2.15.0
